@@ -99,6 +99,11 @@ body {
   text-align: center;
 }
 
+.reading {
+  width: min(100%, 40rem);
+  margin-inline: auto;
+}
+
 .t-stagger-line.hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -146,6 +151,16 @@ body {
   font-size: 1.0625rem;
   text-decoration: none;
 }
+.astryx-link {
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  border-radius: var(--radius-element);
+  padding-block: 0.15rem;
+  padding-inline: 0.55rem;
+  margin-inline: -0.55rem;
+}
+
 .t-learn-chevron svg {
   display: block;
   width: 1.1rem;
