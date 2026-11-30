@@ -10,7 +10,7 @@ export function InitiativesPage() {
   return (
     <>
       <Section paddingBlock={8} paddingInline={4}>
-        <Stack className="measure hero-copy" direction="vertical" gap={4}>
+        <Stack className="measure" direction="vertical" gap={5}>
           <Reveal>
             <Heading className="t-stagger-line t-stagger-line--1" level={1} type="display-2">
               Nuestras iniciativas
@@ -24,7 +24,7 @@ export function InitiativesPage() {
         </Stack>
       </Section>
       <Section variant="muted" paddingBlock={8} paddingInline={4}>
-        <Stack className="measure" direction="vertical" gap={4}>
+        <Stack className="measure" direction="vertical" gap={5}>
           <Heading level={2}>El congreso abre la conversación.</Heading>
           <Text as="p">
             MexIHC es el espacio de discusión y encuentro. La revista conserva, ordena y difunde
@@ -36,7 +36,7 @@ export function InitiativesPage() {
         </Stack>
       </Section>
       <Section paddingBlock={8} paddingInline={4}>
-        <Stack className="measure" direction="vertical" gap={4}>
+        <Stack className="measure" direction="vertical" gap={5}>
           <Heading level={2}>La revista le da permanencia.</Heading>
           <Text as="p">
             A través de la revista y de MexIHC, AMexIHC promueve estándares científicos, impulsa la

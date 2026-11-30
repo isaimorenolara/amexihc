@@ -1,4 +1,3 @@
-import { Grid } from '@astryxdesign/core/Grid'
 import { Heading } from '@astryxdesign/core/Heading'
 import { Section } from '@astryxdesign/core/Section'
 import { Stack } from '@astryxdesign/core/Stack'
@@ -27,21 +26,21 @@ const editors = [
 export function JournalPage() {
   return (
     <>
-      <Section paddingBlock={10} paddingInline={4}>
-        <Stack className="hero-copy" direction="vertical" gap={3}>
+      <Section paddingBlock={8} paddingInline={4}>
+        <Stack className="measure" direction="vertical" gap={5}>
           <Reveal>
             <Heading className="t-stagger-line t-stagger-line--1" level={1} type="display-2">
               Revista AIHC
             </Heading>
-            <Text className="t-stagger-line t-stagger-line--2" color="secondary" size="lg" as="p">
+            <Text className="t-stagger-line t-stagger-line--2" color="secondary" as="p">
               Avances en Interacción Humano-Computadora. Acceso abierto.
             </Text>
           </Reveal>
         </Stack>
       </Section>
 
-      <Section variant="muted" paddingBlock={6} paddingInline={4}>
-        <Grid className="reading" columns={{ minWidth: 140, max: 3 }} gap={5} justify="center">
+      <Section variant="muted" paddingBlock={8} paddingInline={4}>
+        <Stack className="measure" direction="horizontal" gap={8} wrap="wrap">
           {facts.map((fact) => (
             <Stack key={fact.label} direction="vertical" gap={1}>
               <Text color="secondary" size="sm">
@@ -50,11 +49,11 @@ export function JournalPage() {
               <Text weight="semibold">{fact.value}</Text>
             </Stack>
           ))}
-        </Grid>
+        </Stack>
       </Section>
 
       <Section paddingBlock={8} paddingInline={4}>
-        <Stack className="reading" direction="vertical" gap={4}>
+        <Stack className="measure" direction="vertical" gap={5}>
           <Text as="p">
             AIHC es una publicación científica mexicana de acceso abierto dedicada a la
             investigación en interacción humano-computadora. Inició en 2016 para visibilizar la
@@ -69,7 +68,7 @@ export function JournalPage() {
       </Section>
 
       <Section variant="muted" paddingBlock={8} paddingInline={4}>
-        <Stack className="reading" direction="vertical" gap={5}>
+        <Stack className="measure" direction="vertical" gap={5}>
           <Heading level={2}>Dirección editorial</Heading>
           <Stack as="ul" className="plain-list" direction="vertical" gap={5}>
             {editors.map((editor) => (
@@ -86,7 +85,7 @@ export function JournalPage() {
       </Section>
 
       <Section paddingBlock={8} paddingInline={4}>
-        <Stack className="reading" direction="vertical" gap={4}>
+        <Stack className="measure" direction="vertical" gap={5}>
           <Heading level={2}>Qué publica</Heading>
           <Text as="p">
             Publica sobre diseño centrado en el usuario, usabilidad, experiencia de usuario,

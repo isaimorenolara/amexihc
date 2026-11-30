@@ -99,11 +99,6 @@ body {
   text-align: center;
 }
 
-.reading {
-  width: min(100%, 40rem);
-  margin-inline: auto;
-}
-
 .t-stagger-line.hero-actions {
   display: flex;
   flex-wrap: wrap;

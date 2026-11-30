@@ -14,7 +14,7 @@ import { toHref } from '../lib/url'
 export function HomePage() {
   return (
     <>
-      <Section paddingBlock={10} paddingInline={4}>
+      <Section paddingBlock={8} paddingInline={4}>
         <div className="hero-copy">
           <Reveal>
             <Heading className="t-stagger-line t-stagger-line--1" level={1} type="display-1">
@@ -38,7 +38,7 @@ export function HomePage() {
         </div>
       </Section>
 
-      <Section variant="muted" paddingBlock={10} paddingInline={4}>
+      <Section variant="muted" paddingBlock={8} paddingInline={4}>
         <Stack className="measure band" direction="vertical">
           <Icon icon={LucideCalendar} size="md" color="secondary" label="Congreso" />
           <Heading level={2} type="display-2">
@@ -53,7 +53,7 @@ export function HomePage() {
         </Stack>
       </Section>
 
-      <Section paddingBlock={10} paddingInline={4}>
+      <Section paddingBlock={8} paddingInline={4}>
         <Stack className="measure band" direction="vertical">
           <Icon icon={LucideBookOpen} size="md" color="secondary" label="Revista" />
           <Heading level={2} type="display-2">
@@ -67,7 +67,7 @@ export function HomePage() {
         </Stack>
       </Section>
 
-      <Section variant="muted" paddingBlock={10} paddingInline={4}>
+      <Section variant="muted" paddingBlock={8} paddingInline={4}>
         <Stack className="measure band" direction="vertical">
           <Icon icon={LucideGlobe} size="md" color="secondary" label="Vinculación internacional" />
           <Heading level={2} type="display-2">
@@ -82,7 +82,7 @@ export function HomePage() {
         </Stack>
       </Section>
 
-      <Section paddingBlock={10} paddingInline={4}>
+      <Section paddingBlock={8} paddingInline={4}>
         <Stack className="measure band" direction="vertical">
           <Icon icon={LucideUsers} size="md" color="secondary" label="Consejo" />
           <Heading level={2} type="display-2">
