@@ -1,4 +1,4 @@
-import { useCallback, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { useTheme, type ThemeMode } from '@astryxdesign/core/theme'
 import { AppShell } from '@astryxdesign/core/AppShell'
 import { Grid } from '@astryxdesign/core/Grid'
@@ -59,6 +59,17 @@ export function SiteFrame({
   const [menuOpen, setMenuOpen] = useState(false)
   const [menuSession, setMenuSession] = useState(0)
   const closeMenu = useCallback(() => setMenuOpen(false), [])
+
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 1024px)')
+    const closeOnDesktop = () => {
+      if (!desktop.matches) return
+      setMenuOpen(false)
+      setMenuSession((value) => value + 1)
+    }
+    desktop.addEventListener('change', closeOnDesktop)
+    return () => desktop.removeEventListener('change', closeOnDesktop)
+  }, [])
 
   return (
     <AppShell
@@ -125,6 +136,9 @@ export function SiteFrame({
               <Link href={toHref('/revista-aihc')}>Revista AIHC</Link>
               <Link href="http://www.mexihc.org" isExternalLink>
                 mexihc.org
+              </Link>
+              <Link href="https://www.acm.org" isExternalLink>
+                ACM
               </Link>
             </Stack>
           </Grid>

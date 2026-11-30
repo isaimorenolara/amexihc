@@ -215,7 +215,7 @@ body {
   height: 14px;
   border-radius: 999px;
   background: #fff;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.16);
+  box-shadow: none;
 }
 .t-toggle[data-on='true'],
 .t-toggle[data-on='true']:hover {
@@ -295,6 +295,13 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+
+@media (min-width: 1024px) {
+  .apple-menu,
+  .apple-back {
+    display: none;
+  }
 }
 
 @media (max-width: 1023px) {

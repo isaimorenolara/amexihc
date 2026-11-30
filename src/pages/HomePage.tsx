@@ -78,6 +78,7 @@ export function HomePage() {
             CHI-Mexico de ACM SIGCHI, y conecta así a la comunidad nacional con la red
             internacional de interacción humano-computadora.
           </Text>
+          <LearnMore href="https://www.acm.org">Ir a ACM</LearnMore>
         </Stack>
       </Section>
 

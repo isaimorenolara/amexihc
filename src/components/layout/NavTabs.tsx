@@ -38,12 +38,32 @@ export function NavTabs({
   }, [index])
 
   useEffect(() => {
-    const onResize = () => {
+    const list = pillRef.current?.parentElement
+    if (!list) return
+    let metrics = ''
+    const place = () => {
       const tab = tabRefs.current[index]
       if (tab) moveTo(tab, false)
     }
-    window.addEventListener('resize', onResize)
-    return () => window.removeEventListener('resize', onResize)
+    const read = () =>
+      tabRefs.current.map((tab) => (tab ? `${tab.offsetLeft}:${tab.offsetWidth}` : '')).join('|')
+    const observer = new ResizeObserver(() => {
+      const next = read()
+      if (next === metrics) return
+      const first = metrics === ''
+      metrics = next
+      if (!first) place()
+    })
+    observer.observe(list)
+    tabRefs.current.forEach((tab) => tab && observer.observe(tab))
+    const theme = new MutationObserver(() => {
+      requestAnimationFrame(place)
+    })
+    theme.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+    return () => {
+      observer.disconnect()
+      theme.disconnect()
+    }
   }, [index])
 
   return (

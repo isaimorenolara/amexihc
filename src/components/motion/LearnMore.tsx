@@ -1,6 +1,10 @@
 export function LearnMore({ href, children }: { href: string; children: string }) {
   return (
-    <a className="t-learn" href={href}>
+    <a
+      className="t-learn"
+      href={href}
+      {...(href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}
+    >
       {children}
       <span className="t-learn-chevron">
         <svg viewBox="0 0 16 16" aria-hidden="true">
