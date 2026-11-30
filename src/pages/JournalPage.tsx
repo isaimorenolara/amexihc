@@ -2,6 +2,7 @@ import { Heading } from '@astryxdesign/core/Heading'
 import { Section } from '@astryxdesign/core/Section'
 import { Stack } from '@astryxdesign/core/Stack'
 import { Text } from '@astryxdesign/core/Text'
+import { PartnerLogos } from '../components/layout/PartnerLogos'
 import { Reveal } from '../components/motion/Reveal'
 
 const facts = [
@@ -97,6 +98,13 @@ export function JournalPage() {
             Incluye artículos de investigación, reportes técnicos, trabajos en progreso y números
             especiales de MexIHC.
           </Text>
+        </Stack>
+      </Section>
+
+      <Section variant="muted" paddingBlock={8} paddingInline={4}>
+        <Stack className="measure" direction="vertical" gap={5}>
+          <Heading level={2}>Índices y afiliaciones</Heading>
+          <PartnerLogos />
         </Stack>
       </Section>
     </>
