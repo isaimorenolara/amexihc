@@ -318,6 +318,7 @@ body {
   box-shadow: none;
 }
 
+.t-tabs.desktop-nav .t-tab:focus-visible,
 .t-tab:focus-visible,
 .t-learn:focus-visible,
 .t-toggle:focus-visible,
@@ -519,9 +520,14 @@ body {
   height: 1.3rem;
 }
 
+[role='banner'] {
+  z-index: 20;
+}
+
 .t-tabs.desktop-nav {
   gap: 0.25rem;
   padding: 0;
+  overflow: visible;
   background: transparent;
   border-radius: 0;
 }
