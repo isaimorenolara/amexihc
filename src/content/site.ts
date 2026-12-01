@@ -94,6 +94,27 @@ export const boards: BoardPeriod[] = [
 
 export const currentBoard = boards[2]
 
+export const journalIssue = {
+  label: 'Vol. 11, núm. 1',
+  published: '30 de noviembre de 2026',
+  href: 'https://revistaaihc.mx/index.php/aihc/issue/view/9',
+  articles: [
+    {
+      title: 'Aggressive Driving Behaviors and Immediate Auditory Feedback: A Study in the Wild',
+      authors:
+        'Wilber Flores Preciado, Luis A. Castro, Cynthia Beatriz Pérez Castro y Jesus Rigoberto Villavicencio Navarro',
+      href: 'https://revistaaihc.mx/index.php/aihc/article/view/199',
+    },
+    {
+      title:
+        'Conversational agents to improve medication habits among older adults in Mexico: a feasibility study',
+      authors:
+        'Maribel Valenzuela Beltrán, Marcela D. Rodríguez, Victoria Meza-Kubo y Gilberto Manuel Galindo-Aldana',
+      href: 'https://revistaaihc.mx/index.php/aihc/article/view/206',
+    },
+  ],
+}
+
 export const journalPartners = [
   { name: 'SECIHTI', href: 'https://www.secihti.mx/snpcyh/', src: '/partners/secihti.svg' },
   {

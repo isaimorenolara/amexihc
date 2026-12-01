@@ -1,13 +1,16 @@
 import { Heading } from '@astryxdesign/core/Heading'
+import { Link } from '@astryxdesign/core/Link'
 import { Section } from '@astryxdesign/core/Section'
 import { Stack } from '@astryxdesign/core/Stack'
 import { Text } from '@astryxdesign/core/Text'
+import { journalIssue } from '../content/site'
 import { PartnerLogos } from '../components/layout/PartnerLogos'
+import { LearnMore } from '../components/motion/LearnMore'
 import { Reveal } from '../components/motion/Reveal'
 
 const facts = [
   { label: 'Desde', value: '2016' },
-  { label: 'Periodicidad', value: 'Anual' },
+  { label: 'Publicación', value: 'Continua' },
   { label: 'ISSN', value: '2594-2352' },
 ]
 
@@ -70,6 +73,28 @@ export function JournalPage() {
 
       <Section variant="muted" paddingBlock={8} paddingInline={4}>
         <Stack className="measure" direction="vertical" gap={5}>
+          <Heading level={2}>Número en curso</Heading>
+          <Text color="secondary" as="p">
+            {`${journalIssue.label}, publicado el ${journalIssue.published}. Desde este número, cada artículo sale en cuanto termina el proceso editorial.`}
+          </Text>
+          <Stack direction="vertical" gap={5}>
+            {journalIssue.articles.map((article) => (
+              <Stack key={article.href} direction="vertical" gap={1}>
+                <Link href={article.href} isExternalLink isStandalone>
+                  {article.title}
+                </Link>
+                <Text color="secondary" size="sm" as="p">
+                  {article.authors}
+                </Text>
+              </Stack>
+            ))}
+          </Stack>
+          <LearnMore href={journalIssue.href}>Ver el número</LearnMore>
+        </Stack>
+      </Section>
+
+      <Section paddingBlock={8} paddingInline={4}>
+        <Stack className="measure" direction="vertical" gap={5}>
           <Heading level={2}>Dirección editorial</Heading>
           <Stack as="ul" className="plain-list" direction="vertical" gap={5}>
             {editors.map((editor) => (
@@ -95,8 +120,8 @@ export function JournalPage() {
             estudios sociales y metodológicos de la relación entre personas y tecnología.
           </Text>
           <Text as="p">
-            Incluye artículos de investigación, reportes técnicos, trabajos en progreso y números
-            especiales de MexIHC.
+            Incluye artículos de investigación, revisiones, reportes técnicos y números especiales
+            de MexIHC.
           </Text>
         </Stack>
       </Section>

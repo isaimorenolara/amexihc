@@ -60,8 +60,8 @@ export function HomePage() {
             Avances en Interacción Humano-Computadora
           </Heading>
           <Text color="secondary" as="p">
-            Revista científica de acceso abierto, publicada cada año desde 2016. ISSN electrónico
-            2594-2352.
+            Revista científica de acceso abierto. Desde 2016 publica un volumen al año y, desde
+            2026, los artículos salen en cuanto terminan la edición. ISSN electrónico 2594-2352.
           </Text>
           <LearnMore href={toHref('/revista-aihc')}>Leer sobre la revista</LearnMore>
         </Stack>

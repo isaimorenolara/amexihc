@@ -93,6 +93,25 @@ body {
   margin-inline: auto;
 }
 
+.congress-cover,
+.congress-cover .astryx-section {
+  background: var(--color-accent);
+  color: var(--color-background-body);
+}
+
+.congress-cover :is(h1, p) {
+  color: inherit;
+}
+
+.congress-cover .t-learn {
+  align-self: flex-start;
+  color: inherit;
+}
+
+.congress-cover .t-learn:focus-visible {
+  outline-color: var(--color-background-body);
+}
+
 .hero-copy {
   width: min(100%, 46rem);
   margin-inline: auto;
@@ -115,17 +134,45 @@ body {
 }
 
 .partner-marquee {
+  position: relative;
   overflow: hidden;
-  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.partner-marquee::before,
+.partner-marquee::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  width: 2.5rem;
+  pointer-events: none;
+}
+
+.partner-marquee::before {
+  left: 0;
+  background: linear-gradient(to right, var(--color-background-muted), transparent);
+}
+
+.partner-marquee::after {
+  right: 0;
+  background: linear-gradient(to left, var(--color-background-muted), transparent);
 }
 
 .partner-track {
   width: max-content;
   flex-wrap: nowrap;
+  gap: 0;
   animation: partner-scroll 38s linear infinite;
+  will-change: transform;
 }
 
-.partner-marquee:hover .partner-track,
+@media (hover: hover) and (pointer: fine) {
+  .partner-marquee:hover .partner-track {
+    animation-play-state: paused;
+  }
+}
+
 .partner-marquee:focus-within .partner-track {
   animation-play-state: paused;
 }
@@ -150,6 +197,7 @@ body {
   max-width: 11rem;
   object-fit: contain;
   filter: grayscale(1);
+  transform: translateZ(0);
   transition: filter 180ms ease;
 }
 
@@ -175,16 +223,17 @@ body {
 
 @keyframes partner-scroll {
   from {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .partner-marquee {
-    mask-image: none;
+  .partner-marquee::before,
+  .partner-marquee::after {
+    content: none;
   }
 
   .partner-track {
