@@ -96,8 +96,6 @@ export const currentBoard = boards[2]
 
 export const mexihc2026 = 'https://www.mexihc.org/2026/'
 
-export const mexihcAssociationSite = 'https://www.amexihc.org/'
-
 export const mexihcEditions = [
   {
     year: '2026',

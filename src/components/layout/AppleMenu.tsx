@@ -27,56 +27,51 @@ export function AppleMenu({
   onClose: () => void
 }) {
   const [page, setPage] = useState<'1' | '2'>('1')
+  const [phase, setPhase] = useState<'closed' | 'open' | 'closing'>('closed')
+  const visible = phase !== 'closed'
   const onEscape = useEffectEvent(() => {
     onClose()
   })
 
   useEffect(() => {
-    if (!open) return
+    if (!open) {
+      setPhase('closed')
+      return
+    }
+    const frame = requestAnimationFrame(() => setPhase('open'))
+    return () => cancelAnimationFrame(frame)
+  }, [open])
+
+  useEffect(() => {
+    if (!visible) return
     const html = document.documentElement
     const body = document.body
-    const scrollY = window.scrollY
-    const previous = {
-      htmlOverflow: html.style.overflow,
-      position: body.style.position,
-      top: body.style.top,
-      left: body.style.left,
-      right: body.style.right,
-      width: body.style.width,
-    }
-    html.style.overflow = 'hidden'
-    body.style.position = 'fixed'
-    body.style.top = `-${scrollY}px`
-    body.style.left = '0'
-    body.style.right = '0'
-    body.style.width = '100%'
+    html.classList.add('menu-open')
+    body.classList.add('menu-open')
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onEscape()
     }
     window.addEventListener('keydown', onKey)
     return () => {
-      html.style.overflow = previous.htmlOverflow
-      body.style.position = previous.position
-      body.style.top = previous.top
-      body.style.left = previous.left
-      body.style.right = previous.right
-      body.style.width = previous.width
-      window.scrollTo(0, scrollY)
+      html.classList.remove('menu-open')
+      body.classList.remove('menu-open')
       window.removeEventListener('keydown', onKey)
     }
-  }, [open])
+  }, [visible])
 
   return (
     <div
-      className="apple-menu t-panel-slide"
-      data-open={open ? 'true' : 'false'}
+      className="apple-menu"
+      data-open={phase === 'open' ? 'true' : undefined}
+      data-closing={phase === 'closing' ? 'true' : undefined}
       data-page={page}
       role="dialog"
       aria-modal="true"
       aria-label="Menú"
-      inert={!open}
+      inert={phase !== 'open'}
     >
-      {open &&
+      <div className="apple-menu-backdrop" aria-hidden="true" />
+      {visible &&
         page === '2' &&
         createPortal(
           <button type="button" className="apple-icon apple-back" aria-label="Volver" onClick={() => setPage('1')}>
@@ -86,26 +81,39 @@ export function AppleMenu({
         )}
       <div className="apple-menu-pages t-page-slide" data-page={page}>
         <section className="t-page apple-menu-list" data-page-id="1">
-          {rootItems.map((item) =>
+          {rootItems.map((item, index) =>
             'href' in item ? (
               <a
                 key={item.href}
                 className="apple-link"
                 href={toHref(item.href)}
+                style={{ '--mm-delay': `${index * 40}ms` }}
                 aria-current={path === item.href || (item.href === '/mexihc' && path.startsWith('/mexihc/')) ? 'page' : undefined}
               >
                 {item.label}
               </a>
             ) : (
-              <button key={item.label} type="button" className="apple-link" onClick={() => setPage('2')}>
+              <button
+                key={item.label}
+                type="button"
+                className="apple-link"
+                style={{ '--mm-delay': `${index * 40}ms` }}
+                onClick={() => setPage('2')}
+              >
                 {item.label}
               </button>
             ),
           )}
         </section>
         <section className="t-page apple-menu-list" data-page-id="2">
-          {initiativeLinks.map((item) => (
-            <a key={item.href} className="apple-link" href={toHref(item.href)} aria-current={path === item.href || (item.href === '/mexihc' && path.startsWith('/mexihc/')) ? 'page' : undefined}>
+          {initiativeLinks.map((item, index) => (
+            <a
+              key={item.href}
+              className="apple-link"
+              href={toHref(item.href)}
+              style={{ '--mm-delay': `${index * 40}ms` }}
+              aria-current={path === item.href || (item.href === '/mexihc' && path.startsWith('/mexihc/')) ? 'page' : undefined}
+            >
               {item.label}
             </a>
           ))}

@@ -18,6 +18,10 @@ function ThemeToggle({ onTheme }: { onTheme: (mode: ThemeMode) => void }) {
   const themeTimer = useRef(0)
   const on = mode === 'dark'
 
+  useEffect(() => () => {
+    window.clearTimeout(themeTimer.current)
+  }, [])
+
   return (
     <span className="theme-switch">
       <span className="t-icon-swap" data-state={on ? 'b' : 'a'} aria-hidden="true">
@@ -39,14 +43,22 @@ function ThemeToggle({ onTheme }: { onTheme: (mode: ThemeMode) => void }) {
           const next = on ? 'light' : 'dark'
           const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
           setReady(true)
-          if (!reduce) {
-            document.documentElement.classList.add('is-theming')
-            window.clearTimeout(themeTimer.current)
-            themeTimer.current = window.setTimeout(() => {
-              document.documentElement.classList.remove('is-theming')
-            }, 350)
+          if (reduce) {
+            onTheme(next)
+            return
           }
-          onTheme(next)
+          const root = document.documentElement
+          window.clearTimeout(themeTimer.current)
+          root.classList.add('theme-transition')
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              onTheme(next)
+              themeTimer.current = window.setTimeout(() => {
+                root.classList.remove('theme-transition')
+                themeTimer.current = 0
+              }, 420)
+            })
+          })
         }}
       >
         <span className="t-toggle-thumb" />

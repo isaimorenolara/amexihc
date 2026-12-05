@@ -1,13 +1,8 @@
 import { Heading } from '@astryxdesign/core/Heading'
-import { Link } from '@astryxdesign/core/Link'
 import { Section } from '@astryxdesign/core/Section'
 import { Stack } from '@astryxdesign/core/Stack'
 import { Text } from '@astryxdesign/core/Text'
-import {
-  mexihcAssociationSite,
-  mexihcEditions,
-  mexihc2026,
-} from '../content/site'
+import { mexihcEditions, mexihc2026 } from '../content/site'
 import { siteOrigin } from '../lib/url'
 import { LearnMore } from '../components/motion/LearnMore'
 import { Reveal } from '../components/motion/Reveal'
@@ -53,15 +48,21 @@ export function CongressSitePage() {
 
       <Section paddingBlock={8} paddingInline={4}>
         <Stack className="measure" direction="vertical" gap={5}>
+          <Heading level={2} type="display-2">
+            El congreso de interacción humano-computadora en México.
+          </Heading>
           <Text as="p">
-            MexIHC es el congreso de interacción humano-computadora en México. Reúne a
-            investigadores, docentes, estudiantes y profesionales de la industria para compartir
-            resultados científicos, perspectivas de diseño e innovación aplicada. Lo organiza la{' '}
-            <Link href={mexihcAssociationSite} isExternalLink>
-              Asociación Mexicana de Interacción Humano-Computadora (AMexIHC)
-            </Link>
-            .
+            Reúne a investigadores, docentes, estudiantes y profesionales de la industria para
+            compartir resultados científicos, perspectivas de diseño e innovación aplicada.
           </Text>
+          <Stack className="organizer" direction="vertical" gap={1}>
+            <Text color="secondary" size="sm">
+              Lo organiza
+            </Text>
+            <LearnMore href={siteOrigin}>
+              Asociación Mexicana de Interacción Humano-Computadora
+            </LearnMore>
+          </Stack>
         </Stack>
       </Section>
 

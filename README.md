@@ -79,7 +79,7 @@ El wordmark es el logotipo de amexihc.org. En el repositorio está el trazado `p
 
 `src/theme/apple.ts` extiende el tema neutral de Astryx. Claro como apple.com, oscuro con los fondos del sistema. El acento es el del logotipo: `#10465c` en claro y `#8ec8d6` en oscuro.
 
-El interruptor guarda `light` o `dark` en `localStorage`, con la clave `theme`. Sin valor, sigue al sistema. El cambio recorre los colores en 350 ms. Si el sistema pide menos movimiento, el cambio es inmediato. La tipografía es la del sistema; no hay webfonts.
+El interruptor guarda `light` o `dark` en `localStorage`, con la clave `theme`. Sin valor, sigue al sistema. El cambio recorre los colores en 400 ms, igual que en el portafolio. Si el sistema pide menos movimiento, el cambio es inmediato. La tipografía es la del sistema; no hay webfonts.
 
 ## Stack
 
