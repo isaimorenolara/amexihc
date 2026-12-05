@@ -4,15 +4,6 @@ export function LearnMore({ href, children }: { href: string; children: string }
       className="t-learn"
       href={href}
       {...(href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}
-      onClick={(event) => {
-        if (!href.startsWith('#') || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-        const target = document.querySelector(href)
-        if (!(target instanceof HTMLElement)) return
-        event.preventDefault()
-        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
-        history.pushState(null, '', href)
-      }}
     >
       {children}
       <span className="t-learn-chevron">

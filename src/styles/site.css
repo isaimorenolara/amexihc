@@ -63,6 +63,7 @@ body.menu-open {
 
 html {
   overflow-x: clip;
+  scroll-behavior: smooth;
   scrollbar-width: thin;
   scrollbar-color: light-dark(#c6c6c8, #636366) transparent;
 }
@@ -246,6 +247,10 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .partner-marquee::before,
   .partner-marquee::after {
     content: none;
@@ -608,9 +613,16 @@ a.edition-row:active {
 }
 
 .apple-menu {
+  display: block;
   position: fixed;
   inset: 0;
   z-index: 30;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
   background: var(--color-background-body);
   color: var(--color-text-primary);
   padding-top: var(--_app-shell-header-height, 3.5rem);
@@ -670,8 +682,12 @@ a.edition-row:active {
   opacity: 1;
   transform: none;
   filter: none;
-  transition-delay: var(--mm-delay, 0ms);
 }
+
+.apple-menu[data-open='true'] .apple-link:nth-child(2) { transition-delay: 40ms; }
+.apple-menu[data-open='true'] .apple-link:nth-child(3) { transition-delay: 80ms; }
+.apple-menu[data-open='true'] .apple-link:nth-child(4) { transition-delay: 120ms; }
+.apple-menu[data-open='true'] .apple-link:nth-child(5) { transition-delay: 160ms; }
 
 @media (hover: hover) and (pointer: fine) {
   .apple-menu[data-open='true'] .apple-link:hover {

@@ -86,7 +86,7 @@ export function NavTabs({
             event.preventDefault()
             if (item.href === path) return
             window.history.pushState(null, '', toHref(item.href))
-            window.scrollTo(0, 0)
+            window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
             onNavigate(item.href)
           }}
         >

@@ -60,12 +60,12 @@ export function AppleMenu({
   }, [visible])
 
   return (
-    <div
+    <dialog
       className="apple-menu"
+      open={phase === 'open'}
       data-open={phase === 'open' ? 'true' : undefined}
       data-closing={phase === 'closing' ? 'true' : undefined}
       data-page={page}
-      role="dialog"
       aria-modal="true"
       aria-label="Menú"
       inert={phase !== 'open'}
@@ -81,37 +81,29 @@ export function AppleMenu({
         )}
       <div className="apple-menu-pages t-page-slide" data-page={page}>
         <section className="t-page apple-menu-list" data-page-id="1">
-          {rootItems.map((item, index) =>
+          {rootItems.map((item) =>
             'href' in item ? (
               <a
                 key={item.href}
                 className="apple-link"
                 href={toHref(item.href)}
-                style={{ '--mm-delay': `${index * 40}ms` }}
                 aria-current={path === item.href || (item.href === '/mexihc' && path.startsWith('/mexihc/')) ? 'page' : undefined}
               >
                 {item.label}
               </a>
             ) : (
-              <button
-                key={item.label}
-                type="button"
-                className="apple-link"
-                style={{ '--mm-delay': `${index * 40}ms` }}
-                onClick={() => setPage('2')}
-              >
+              <button key={item.label} type="button" className="apple-link" onClick={() => setPage('2')}>
                 {item.label}
               </button>
             ),
           )}
         </section>
         <section className="t-page apple-menu-list" data-page-id="2">
-          {initiativeLinks.map((item, index) => (
+          {initiativeLinks.map((item) => (
             <a
               key={item.href}
               className="apple-link"
               href={toHref(item.href)}
-              style={{ '--mm-delay': `${index * 40}ms` }}
               aria-current={path === item.href || (item.href === '/mexihc' && path.startsWith('/mexihc/')) ? 'page' : undefined}
             >
               {item.label}
@@ -119,6 +111,6 @@ export function AppleMenu({
           ))}
         </section>
       </div>
-    </div>
+    </dialog>
   )
 }
