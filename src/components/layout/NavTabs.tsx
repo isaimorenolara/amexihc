@@ -12,7 +12,9 @@ export function NavTabs({
   const pillRef = useRef<HTMLSpanElement>(null)
   const tabRefs = useRef<Array<HTMLAnchorElement | null>>([])
   const hasPositioned = useRef(false)
-  const index = nav.findIndex((item) => item.href === path)
+  const index = nav.findIndex(
+    (item) => item.href === path || (item.href === '/mexihc' && path.startsWith('/mexihc/')),
+  )
 
   const moveTo = (tab: HTMLAnchorElement, animate: boolean) => {
     const pill = pillRef.current

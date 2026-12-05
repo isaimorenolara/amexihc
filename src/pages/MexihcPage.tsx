@@ -4,6 +4,7 @@ import { Stack } from '@astryxdesign/core/Stack'
 import { Text } from '@astryxdesign/core/Text'
 import { LearnMore } from '../components/motion/LearnMore'
 import { Reveal } from '../components/motion/Reveal'
+import { toHref } from '../lib/url'
 
 export function MexihcPage() {
   return (
@@ -18,7 +19,7 @@ export function MexihcPage() {
               Conferencia Internacional Mexicana de Interacción Humano-Computadora.
             </Text>
           </Reveal>
-          <LearnMore href="http://www.mexihc.org">Sitio del congreso</LearnMore>
+          <LearnMore href={toHref('/mexihc/sitio-del-congreso')}>Sitio del congreso</LearnMore>
         </Stack>
       </Section>
       <Section paddingBlock={8} paddingInline={4}>

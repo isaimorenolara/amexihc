@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTheme, type ThemeMode } from '@astryxdesign/core/theme'
 import { AppShell } from '@astryxdesign/core/AppShell'
 import { Grid } from '@astryxdesign/core/Grid'
@@ -15,6 +15,7 @@ import { toHref } from '../../lib/url'
 function ThemeToggle({ onTheme }: { onTheme: (mode: ThemeMode) => void }) {
   const { mode } = useTheme()
   const [ready, setReady] = useState(false)
+  const themeTimer = useRef(0)
   const on = mode === 'dark'
 
   return (
@@ -35,8 +36,17 @@ function ThemeToggle({ onTheme }: { onTheme: (mode: ThemeMode) => void }) {
         aria-label={on ? 'Usar tema claro' : 'Usar tema oscuro'}
         data-on={on ? 'true' : 'false'}
         onClick={() => {
+          const next = on ? 'light' : 'dark'
+          const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
           setReady(true)
-          onTheme(on ? 'light' : 'dark')
+          if (!reduce) {
+            document.documentElement.classList.add('is-theming')
+            window.clearTimeout(themeTimer.current)
+            themeTimer.current = window.setTimeout(() => {
+              document.documentElement.classList.remove('is-theming')
+            }, 350)
+          }
+          onTheme(next)
         }}
       >
         <span className="t-toggle-thumb" />
@@ -134,9 +144,7 @@ export function SiteFrame({
               <Text weight="semibold">Iniciativas</Text>
               <Link href={toHref('/mexihc')}>Congreso MexIHC</Link>
               <Link href={toHref('/revista-aihc')}>Revista AIHC</Link>
-              <Link href="http://www.mexihc.org" isExternalLink>
-                mexihc.org
-              </Link>
+              <Link href={toHref('/mexihc/sitio-del-congreso')}>mexihc.org</Link>
               <Link href="https://www.acm.org" isExternalLink>
                 ACM
               </Link>

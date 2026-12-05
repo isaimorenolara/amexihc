@@ -92,7 +92,7 @@ export function AppleMenu({
                 key={item.href}
                 className="apple-link"
                 href={toHref(item.href)}
-                aria-current={path === item.href ? 'page' : undefined}
+                aria-current={path === item.href || (item.href === '/mexihc' && path.startsWith('/mexihc/')) ? 'page' : undefined}
               >
                 {item.label}
               </a>
@@ -105,7 +105,7 @@ export function AppleMenu({
         </section>
         <section className="t-page apple-menu-list" data-page-id="2">
           {initiativeLinks.map((item) => (
-            <a key={item.href} className="apple-link" href={toHref(item.href)} aria-current={path === item.href ? 'page' : undefined}>
+            <a key={item.href} className="apple-link" href={toHref(item.href)} aria-current={path === item.href || (item.href === '/mexihc' && path.startsWith('/mexihc/')) ? 'page' : undefined}>
               {item.label}
             </a>
           ))}

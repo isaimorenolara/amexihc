@@ -94,6 +94,36 @@ export const boards: BoardPeriod[] = [
 
 export const currentBoard = boards[2]
 
+export const mexihc2026 = 'https://www.mexihc.org/2026/'
+
+export const mexihcAssociationSite = 'https://www.amexihc.org/'
+
+export const mexihcEditions = [
+  {
+    year: '2026',
+    title: 'MexIHC 2026',
+    note: 'Edición concluida',
+    href: 'https://www.mexihc.org/2026/',
+  },
+  { year: '2024', title: 'MexIHC 2024', href: 'https://www.mexihc.org/2024/' },
+  { year: '2022', title: 'MexIHC 2022', href: 'https://www.mexihc.org/2022/' },
+  { year: '2021', title: 'MexIHC 2021', href: 'https://www.mexihc.org/2021/' },
+  { year: '2018', title: 'MexIHC 2018', href: 'https://www.mexihc.org/2018/' },
+  { year: '2016', title: 'MexIHC 2016', href: 'https://www.mexihc.org/2016/' },
+  {
+    year: '2014',
+    title: 'MexIHC 2014',
+    links: [
+      { label: 'En inglés', href: 'https://www.mexihc.org/2014/EN/' },
+      { label: 'En español', href: 'https://www.mexihc.org/2014/ES/' },
+    ],
+  },
+  { year: '2012', title: 'MexIHC 2012', href: 'https://www.mexihc.org/2012/' },
+  { year: '2010', title: 'MexIHC 2010', href: 'https://www.mexihc.org/2010/' },
+  { year: '2008', title: 'MexIHC 2008', href: 'https://www.mexihc.org/2008/' },
+  { year: '2006', title: 'MexIHC 2006', href: 'https://www.mexihc.org/2006/' },
+]
+
 export const journalIssue = {
   label: 'Vol. 11, núm. 1',
   published: '30 de noviembre de 2026',

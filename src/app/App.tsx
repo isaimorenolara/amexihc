@@ -10,6 +10,7 @@ import { BoardPage } from '../pages/BoardPage'
 import { HomePage } from '../pages/HomePage'
 import { InitiativesPage } from '../pages/InitiativesPage'
 import { JournalPage } from '../pages/JournalPage'
+import { CongressSitePage } from '../pages/CongressSitePage'
 import { MexihcPage } from '../pages/MexihcPage'
 import { appleTheme } from '../theme/apple'
 import { fromLocation, siteOrigin, toHref } from '../lib/url'
@@ -54,6 +55,13 @@ const pages = [
     page: MexihcPage,
   },
   {
+    path: '/mexihc/sitio-del-congreso',
+    title: 'Sitio del congreso · MexIHC',
+    description:
+      'MexIHC 2026, undécima edición y veinte años de la conferencia. Ediciones anteriores desde 2006.',
+    page: CongressSitePage,
+  },
+  {
     path: '/revista-aihc',
     title: 'Revista AIHC · AMexIHC',
     description:
@@ -89,6 +97,12 @@ export function App() {
   const [mode, setMode] = useState<ThemeMode>(readThemeMode)
   const path = useSyncExternalStore(subscribeToPath, getPathSnapshot)
   const match = pages.find((item) => item.path === path)
+
+  useEffect(() => {
+    if (path !== '/sitio-del-congreso') return
+    window.history.replaceState(null, '', toHref('/mexihc/sitio-del-congreso'))
+    notifyPath()
+  }, [path])
 
   useEffect(() => {
     try {
