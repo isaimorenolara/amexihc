@@ -24,6 +24,7 @@ dist-ssr
 *.sw?
 
 # Build and local caches
+out/
 *.tsbuildinfo
 .eslintcache
 coverage
@@ -42,3 +43,5 @@ GEMINI.md
 skills-lock.json
 translations/
 transitions/
+plans/
+shifts.config.cjs

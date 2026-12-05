@@ -11,7 +11,7 @@ function PartnerGroup({ hidden = false }: { hidden?: boolean }) {
     >
       {journalPartners.map((partner) => (
         <a key={partner.name} className="partner-logo" href={partner.href} target="_blank" rel="noreferrer">
-          <img src={partner.src} alt={hidden ? '' : partner.name} />
+          <img src={partner.src} alt={hidden ? '' : partner.name} width={partner.width} height={partner.height} />
         </a>
       ))}
     </Stack>

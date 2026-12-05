@@ -144,25 +144,31 @@ export const journalIssue = {
 }
 
 export const journalPartners = [
-  { name: 'SECIHTI', href: 'https://www.secihti.mx/snpcyh/', src: '/partners/secihti.svg' },
+  { name: 'SECIHTI', href: 'https://www.secihti.mx/snpcyh/', src: '/partners/secihti.svg', width: 803, height: 97 },
   {
     name: 'OpenAIRE',
     href: 'https://explore.openaire.eu/search/dataprovider?datasourceId=issn__online::2fd7392d083c30fb7f60fe74882f7d9a',
     src: '/partners/openaire.svg',
+    width: 30184,
+    height: 10745,
   },
-  { name: 'Latindex', href: 'https://www.latindex.org/latindex/ficha/29819', src: '/partners/latindex.svg' },
-  { name: 'Dialnet', href: 'https://dialnet.unirioja.es/servlet/revista?codigo=28837', src: '/partners/dialnet.svg' },
+  { name: 'Latindex', href: 'https://www.latindex.org/latindex/ficha/29819', src: '/partners/latindex.svg', width: 1200, height: 428 },
+  { name: 'Dialnet', href: 'https://dialnet.unirioja.es/servlet/revista?codigo=28837', src: '/partners/dialnet.svg', width: 999, height: 209 },
   {
     name: 'Dimensions',
     href: 'https://app.dimensions.ai/discover/publication?search_mode=content&or_facet_source_title=jour.1406900',
     src: '/partners/dimensions.svg',
+    width: 839,
+    height: 129,
   },
-  { name: 'Crossref', href: 'https://search.crossref.org/search/works?q=2594-2352&from_ui=yes', src: '/partners/crossref.svg' },
+  { name: 'Crossref', href: 'https://search.crossref.org/search/works?q=2594-2352&from_ui=yes', src: '/partners/crossref.svg', width: 200, height: 68 },
   {
     name: 'LatinREV',
     href: 'https://latinrev.flacso.org.ar/revistas/avances-interaccion-humano-computadora',
     src: '/partners/latinrev.png',
+    width: 2061,
+    height: 763,
   },
-  { name: 'Exaly', href: 'https://exaly.com/journal/127203/avances-en-interaccin-humano-computadora', src: '/partners/exaly.svg' },
-  { name: 'Scilit', href: 'https://www.scilit.com/sources/110072', src: '/partners/scilit.svg' },
+  { name: 'Exaly', href: 'https://exaly.com/journal/127203/avances-en-interaccin-humano-computadora', src: '/partners/exaly.svg', width: 512, height: 128 },
+  { name: 'Scilit', href: 'https://www.scilit.com/sources/110072', src: '/partners/scilit.svg', width: 401, height: 142 },
 ] as const

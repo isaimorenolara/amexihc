@@ -129,6 +129,19 @@ export function App() {
     document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', description)
   }, [match, path])
 
+  useEffect(() => {
+    const meta = document.querySelector('meta[name="theme-color"]')
+    if (!meta) return
+    const query = window.matchMedia('(prefers-color-scheme: dark)')
+    const paint = () => {
+      const dark = mode === 'dark' || (mode === 'system' && query.matches)
+      meta.setAttribute('content', dark ? '#000000' : '#ffffff')
+    }
+    paint()
+    query.addEventListener('change', paint)
+    return () => query.removeEventListener('change', paint)
+  }, [mode])
+
   const Page = match?.page
 
   return (
