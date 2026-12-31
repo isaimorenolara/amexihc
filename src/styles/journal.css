@@ -1,0 +1,209 @@
+/* JournalPage. */
+
+[data-astryx-theme='escala'] {
+  /* Journal */
+  .entrada--revista {
+    padding-bottom: 0;
+    background: var(--revista);
+    color: var(--sobre-revista);
+  }
+
+  .entrada--revista a:focus-visible {
+    outline-color: var(--sobre-revista);
+  }
+
+  /* The shelf: one spine per volume, standing on the edge of the band. */
+  .estante {
+    display: grid;
+    grid-template-columns: repeat(11, minmax(0, 1fr));
+    align-items: end;
+    gap: 3px;
+    margin: 1rem 0 0;
+    padding: 0.5rem 0 0;
+    overflow: clip;
+    overflow-clip-margin: 6px;
+    list-style: none;
+    font-family: var(--font-family-heading);
+  }
+
+  .lomo {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    height: calc(12rem + var(--lugar) * 0.375rem);
+    padding-block: 0.75rem 0.625rem;
+    background: var(--congreso);
+    color: var(--sobre-congreso);
+    text-decoration: none;
+  }
+
+  .lomo:hover .lomo-volumen {
+    text-decoration: underline;
+  }
+
+  .lomo:active {
+    background: var(--color-text-primary);
+    color: var(--color-background-body);
+  }
+
+  .lomo-volumen {
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .lomo-anio {
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lomo--vacio {
+    height: 12rem;
+    border: 1px dashed currentColor;
+    border-bottom: 0;
+    background: none;
+    color: inherit;
+  }
+
+  .lomo--vacio .lomo-volumen {
+    font-size: 0.875rem;
+    font-weight: 400;
+  }
+
+  .vigente {
+    padding-block: 3rem;
+  }
+
+  .vigente ul {
+    display: grid;
+    gap: 2rem 2.5rem;
+    margin-block: 1.5rem;
+  }
+
+  .publica {
+    display: grid;
+    gap: 1.25rem;
+    padding-block: 0 3rem;
+  }
+
+  .respaldo {
+    display: grid;
+    gap: 1.5rem;
+    padding-block: 3rem;
+  }
+
+  .respaldo dl {
+    margin: 0;
+  }
+
+  .respaldo dt {
+    font-family: var(--font-family-heading);
+    font-size: clamp(1.625rem, 3.6vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+
+  .respaldo dd {
+    margin: 0.5rem 0 1.5rem;
+  }
+
+  .respaldo strong {
+    display: block;
+  }
+
+  .indizada {
+    display: grid;
+    --margen: max(var(--orilla), (100% - 90rem) / 2);
+    grid-template-columns: var(--margen) minmax(0, 1fr) var(--margen);
+    align-items: center;
+    row-gap: 0.5rem;
+    padding-block: 3rem 2rem;
+  }
+
+  .indizada h2 {
+    grid-column: 2;
+  }
+
+  @media (min-width: 48rem) {
+    .entrada--revista {
+      padding-bottom: 0;
+    }
+
+    .vigente,
+    .respaldo {
+      padding-block: 4rem;
+    }
+
+    .indizada {
+      padding-block: 4rem 2.5rem;
+    }
+
+    .respaldo dl {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .respaldo dt,
+    .respaldo dd {
+      margin: 0;
+      padding-block: 0.75rem;
+    }
+
+    .respaldo dd {
+      text-align: end;
+    }
+
+    .estante {
+      gap: 0.375rem;
+    }
+
+    .lomo {
+      height: calc(15rem + var(--lugar) * 0.625rem);
+      padding-block: 1rem;
+    }
+
+    .lomo--vacio {
+      height: 15rem;
+    }
+
+    .lomo-volumen {
+      font-size: clamp(1.75rem, 3.4vw, 3rem);
+    }
+
+    .lomo--vacio .lomo-volumen {
+      font-size: 1rem;
+    }
+
+    .lomo-anio {
+      writing-mode: horizontal-tb;
+      rotate: none;
+      font-size: 1rem;
+    }
+
+    .vigente ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .publica {
+      grid-template-columns: 7fr 5fr;
+      gap: 1.25rem 3rem;
+      padding-bottom: 4rem;
+    }
+
+    .publica h2 {
+      grid-column: 1 / -1;
+    }
+
+    .publica .declaracion {
+      grid-row: 2 / span 2;
+    }
+  }
+}

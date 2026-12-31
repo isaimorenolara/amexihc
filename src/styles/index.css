@@ -1,0 +1,14 @@
+/* Every style of the site, in cascade order. One bundle, so the prerendered pages link it whole. */
+@import '../theme/escala.css';
+@import './transitions.css';
+@import './base.css';
+@import './layout.css';
+@import './home.css';
+@import './board.css';
+@import './initiatives.css';
+@import './congress.css';
+@import './journal.css';
+@import './view-transitions.css';
+@import '../components/ui/LineSidebar.css';
+@import '../components/ui/LogoLoop.css';
+@import '../components/ui/RubberSegment.css';

@@ -1,0 +1,438 @@
+/* HomePage and the year scale. */
+
+[data-astryx-theme='escala'] {
+  /* Home: the scale fills the first screen */
+  .portada {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    padding-block: 2.5rem 3rem;
+  }
+
+  .regla-seccion {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    margin-top: 1.5rem;
+  }
+
+  .anio-grande {
+    font-family: var(--font-family-heading);
+    font-size: 36vw;
+    font-weight: 200;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.8;
+    letter-spacing: -0.06em;
+    transition: font-weight 250ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* A year with a congress is heavy; the others stay light. */
+  .anio-grande[data-congreso='true'] {
+    font-weight: 800;
+  }
+
+  .hechos {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    align-content: start;
+    /* Room for the longest year, so the scale below never moves while you scrub. */
+    min-height: 17rem;
+    margin: 0;
+  }
+
+  /* Label and value share size, line height and padding, so their first lines sit on one baseline. */
+  .hechos > * {
+    margin: 0;
+    padding-block: 0.75rem;
+  }
+
+  .hechos,
+  .hechos .mas {
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .hechos dt {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .hechos dt svg {
+    flex: none;
+    height: 1.4em;
+  }
+
+  .hechos dd {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.125rem;
+  }
+
+  /* The padding keeps the link easy to touch without moving its text. */
+  .hechos .mas {
+    min-height: 0;
+    padding-block: 0.75rem;
+    margin-block: -0.75rem;
+  }
+
+  .regla {
+    position: relative;
+    display: block;
+    container-type: inline-size;
+  }
+
+  .regla-carriles {
+    display: grid;
+    grid-template-columns: repeat(21, minmax(0, 1fr));
+    grid-template-rows: 1.75rem 2.5rem 1.25rem 0.5rem;
+    row-gap: 6px;
+    padding-bottom: 0.5rem;
+  }
+
+  .regla-anio {
+    grid-row: 1;
+    align-self: center;
+    justify-self: center;
+    font-family: var(--font-family-heading);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .regla-anio[data-congreso='true'] {
+    font-weight: 700;
+  }
+
+  .regla-anio:not([data-quinto='true']) {
+    visibility: hidden;
+  }
+
+  .regla-congreso {
+    grid-row: 2;
+    margin-inline: 1px;
+    background: var(--sobre-congreso);
+  }
+
+  .regla-revista {
+    grid-row: 3;
+    margin-inline: 1px;
+    background: var(--revista);
+  }
+
+  .regla-mesa {
+    grid-row: 4;
+    margin-inline: 1px;
+    background: color-mix(in srgb, var(--sobre-congreso) 60%, var(--congreso));
+  }
+
+  .regla-mesa[data-abierta='true'] {
+    background: repeating-linear-gradient(
+      to right,
+      color-mix(in srgb, var(--sobre-congreso) 60%, var(--congreso)) 0 6px,
+      transparent 6px 12px
+    );
+  }
+
+  /* On a phone the frame is narrower than the year, so it starts below it. */
+  .regla input {
+    top: 1.75rem;
+    height: calc(100% - 1.75rem);
+  }
+
+  .regla-anio:nth-child(1) {
+    justify-self: start;
+  }
+
+  .regla-anio:nth-child(21) {
+    justify-self: end;
+  }
+
+  /* The thumb is a frame as wide as one year and as tall as the lanes. */
+  .regla input {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    margin: 0;
+    appearance: none;
+    background: none;
+    cursor: ew-resize;
+    touch-action: pan-y;
+  }
+
+  .regla input::-webkit-slider-runnable-track {
+    height: 100%;
+  }
+
+  .regla input::-webkit-slider-thumb {
+    box-sizing: border-box;
+    width: calc(100cqi / 21);
+    height: 100%;
+    border: 3px solid var(--sobre-congreso);
+    outline: 2px solid var(--congreso);
+    appearance: none;
+    background: none;
+  }
+
+  .regla input::-moz-range-track {
+    height: 100%;
+    background: none;
+  }
+
+  .regla input::-moz-range-thumb {
+    box-sizing: border-box;
+    width: calc(100cqi / 21);
+    height: 100%;
+    border: 3px solid var(--sobre-congreso);
+    border-radius: 0;
+    outline: 2px solid var(--congreso);
+    background: none;
+  }
+
+  .regla-pie {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    font-family: var(--font-family-heading);
+  }
+
+  .regla-clave {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    font-size: 0.9375rem;
+  }
+
+  .regla-clave span::before {
+    content: '';
+    display: inline-block;
+    width: 0.875rem;
+    height: 0.875rem;
+    margin-right: 0.375rem;
+    background: var(--sobre-congreso);
+    vertical-align: -0.0625rem;
+  }
+
+  .regla-clave [data-carril='revista']::before {
+    background: var(--revista);
+  }
+
+  .regla-clave [data-carril='mesa']::before {
+    height: 0.375rem;
+    background: color-mix(in srgb, var(--sobre-congreso) 60%, var(--congreso));
+    vertical-align: 0.1875rem;
+  }
+
+  .regla-pasos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .regla-pasos button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border: 1px solid currentColor;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .regla-pasos button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .regla-pasos button:enabled:hover {
+      background: var(--sobre-congreso);
+      color: var(--congreso);
+    }
+  }
+
+  /* Home: latest issue */
+  .numero {
+    display: grid;
+    gap: 1.5rem;
+    padding-block: 3rem;
+  }
+
+  .numero header {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+  }
+
+  .numero ul {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  /* Home: who runs it */
+  .dirigen {
+    display: grid;
+    gap: 2rem 3rem;
+    padding-block: 3rem;
+  }
+
+  .dirigen dl {
+    margin: 0;
+  }
+
+  .dirigen dt {
+    color: var(--revista);
+  }
+
+  .dirigen dd {
+    margin: 0 0 1.25rem;
+    font-family: var(--font-family-heading);
+    font-size: clamp(1.5rem, 3.4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  .dirigen dd:last-child {
+    margin-bottom: 0;
+  }
+
+  .dirigen footer {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+    max-width: 44rem;
+  }
+
+  @media (scripting: none) {
+    .regla input,
+    .regla-pasos {
+      display: none;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .portada {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 1.25rem 2rem;
+    }
+
+    .portada {
+      padding-block: 3rem 4rem;
+    }
+
+    .portada h1 {
+      grid-column: 1 / -1;
+      font-size: clamp(2.75rem, 6.3vw, 6rem);
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .portada > p {
+      grid-column: span 9;
+      font-size: 1.375rem;
+      line-height: 1.4;
+    }
+
+    .regla-seccion {
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 2.5rem 2rem;
+      margin-top: 2.5rem;
+    }
+
+    .anio-grande {
+      grid-column: span 7;
+      align-self: end;
+      font-size: min(18.5vw, 19rem);
+    }
+
+    .hechos {
+      grid-column: span 5;
+      min-height: 19.5rem;
+    }
+
+    .regla,
+    .regla-pie {
+      grid-column: 1 / -1;
+    }
+
+    .regla-carriles {
+      grid-template-rows: 1.75rem 3rem 1.5rem 0.5rem;
+    }
+
+    .regla .regla-anio {
+      justify-self: center;
+    }
+
+    .numero {
+      grid-template-columns: 4fr 8fr;
+      gap: 2rem;
+      padding-block: 4rem;
+    }
+
+    .dirigen {
+      padding-block: 4rem;
+    }
+
+    .dirigen dl {
+      display: grid;
+      grid-template-columns: 7rem minmax(0, 1fr);
+      align-items: baseline;
+      row-gap: 0.75rem;
+    }
+
+    .dirigen dd {
+      margin: 0;
+    }
+
+    .hechos,
+    .hechos .mas {
+      font-size: 1.125rem;
+    }
+  }
+
+  @media (min-width: 72rem) {
+    .regla .regla-anio {
+      visibility: visible;
+    }
+
+    .regla input {
+      top: 0;
+      height: 100%;
+    }
+
+    .hechos {
+      min-height: 14.75rem;
+    }
+
+    .dirigen {
+      grid-template-columns: minmax(0, 1fr) 20rem;
+    }
+
+    .dirigen h2 {
+      grid-column: 1 / -1;
+    }
+
+    .dirigen footer {
+      align-self: end;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .anio-grande {
+      transition: none;
+    }
+  }
+}

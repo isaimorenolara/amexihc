@@ -1,0 +1,59 @@
+/* Adapted from React Bits, LineSidebar-TS-CSS. See LineSidebar.tsx. */
+.line-sidebar ul {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.line-sidebar a {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  height: clamp(1.5rem, 3.4vh, 1.875rem);
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-heading);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+
+/* The tick: long when that year had a congress. It grows in width, not in scale, so it pushes the year
+   instead of crossing it. */
+.line-sidebar a::after {
+  content: '';
+  flex: none;
+  width: calc(var(--tick, 1rem) * (1 + var(--effect, 0) * 0.4));
+  height: 2px;
+  background: currentColor;
+}
+
+.line-sidebar a[data-long='true'] {
+  color: var(--color-text-primary);
+  font-weight: 700;
+}
+
+.line-sidebar a[data-long='true']::after {
+  --tick: 2.25rem;
+  background: var(--color-accent);
+}
+
+.line-sidebar a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.line-sidebar a[aria-current] {
+  background: var(--color-text-primary);
+  color: var(--color-background-body);
+}
+
+.line-sidebar a[aria-current]::after {
+  background: currentColor;
+}
+
+.line-sidebar a:focus-visible {
+  outline: 3px solid var(--color-text-primary);
+  outline-offset: 2px;
+}

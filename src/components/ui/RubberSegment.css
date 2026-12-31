@@ -1,0 +1,99 @@
+/* Adapted from React Bits, RubberSegment-TS-CSS. See RubberSegment.tsx. */
+@property --rs-left {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 0%;
+}
+
+@property --rs-right {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 0%;
+}
+
+.rubber-segment {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  width: 100%;
+  max-width: 30rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--color-background-muted);
+  font-family: var(--font-family-heading);
+}
+
+.rubber-segment__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rubber-segment__item input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.rubber-segment:has(input:focus-visible) {
+  outline: 3px solid var(--color-text-primary);
+  outline-offset: 3px;
+}
+
+/* The filled copy sits on top; its two edges travel at different speeds, which is the stretch. */
+.rubber-segment__thumb {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  background: var(--color-text-primary);
+  color: var(--color-background-body);
+  pointer-events: none;
+  clip-path: inset(0 var(--rs-right) 0 var(--rs-left));
+  transition:
+    --rs-left var(--rs-left-time) var(--rs-ease),
+    --rs-right var(--rs-right-time) var(--rs-ease),
+    background-color 200ms ease;
+  --rs-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --rs-left-time: 420ms;
+  --rs-right-time: 180ms;
+}
+
+.rubber-segment[data-direction='left'] .rubber-segment__thumb {
+  --rs-left-time: 180ms;
+  --rs-right-time: 420ms;
+}
+
+.rubber-segment[data-value='congreso'] .rubber-segment__thumb {
+  background: var(--congreso);
+  color: var(--sobre-congreso);
+}
+
+.rubber-segment[data-value='revista'] .rubber-segment__thumb {
+  background: var(--revista);
+  color: var(--sobre-revista);
+}
+
+@media (hover: hover) {
+  label.rubber-segment__item:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rubber-segment__thumb {
+    transition: none;
+  }
+}

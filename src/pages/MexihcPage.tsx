@@ -1,49 +1,73 @@
 import { Heading } from '@astryxdesign/core/Heading'
-import { Section } from '@astryxdesign/core/Section'
-import { Stack } from '@astryxdesign/core/Stack'
 import { Text } from '@astryxdesign/core/Text'
-import { LearnMore } from '../components/motion/LearnMore'
-import { Reveal } from '../components/motion/Reveal'
-import { toHref } from '../lib/url'
+import { Frame } from '../components/layout/Frame'
+import { More } from '../components/ui/More'
+import { Venues } from '../components/congress/Venues'
+import { mexihcEditions } from '../content/site'
 
-export function MexihcPage() {
+const online = mexihcEditions.filter((edition) => edition.place === 'En línea').length
+const cities = new Set(mexihcEditions.map((edition) => edition.place)).size - 1
+
+const formats = [
+  { name: 'Investigación', items: ['Artículos revisados por pares', 'Trabajos en progreso', 'Estudios de caso'] },
+  { name: 'Actividades', items: ['Talleres', 'Concursos de diseño estudiantil', 'Conferencias magistrales'] },
+]
+
+export function MexihcPage({ path }: { path: string }) {
   return (
-    <>
-      <Section className="congress-cover" paddingBlock={8} paddingInline={4}>
-        <Stack className="measure" direction="vertical" gap={5}>
-          <Reveal>
-            <Heading className="t-stagger-line t-stagger-line--1" level={1} type="display-1">
-              MexIHC
+    <Frame path={path}>
+      <section className="banda entrada entrada--congreso">
+        <Heading level={1} type="display-1" color="inherit">
+          MexIHC
+        </Heading>
+        <Text as="p" color="inherit">
+          Conferencia Internacional Mexicana de Interacción Humano-Computadora. Es el principal foro académico
+          y profesional en México para presentar y discutir avances en la disciplina.
+        </Text>
+        <More href="/mexihc/sitio-del-congreso">Ver todas las ediciones</More>
+      </section>
+
+      <section className="banda sedes" aria-labelledby="sedes-titulo">
+        <Heading level={2} id="sedes-titulo">
+          {`${mexihcEditions.length} ediciones: ${cities} ciudades y ${online} años en línea`}
+        </Heading>
+        <Venues />
+      </section>
+
+      <section className="banda presenta" aria-labelledby="presenta-titulo">
+        <Heading level={2} id="presenta-titulo" color="inherit">
+          Qué se presenta
+        </Heading>
+        {formats.map((group) => (
+          <section key={group.name} aria-label={group.name}>
+            <Heading level={3} color="inherit">
+              {group.name}
             </Heading>
-            <Text className="t-stagger-line t-stagger-line--2" as="p">
-              Conferencia Internacional Mexicana de Interacción Humano-Computadora.
-            </Text>
-          </Reveal>
-          <LearnMore href={toHref('/mexihc/sitio-del-congreso')}>Sitio del congreso</LearnMore>
-        </Stack>
-      </Section>
-      <Section paddingBlock={8} paddingInline={4}>
-        <Stack className="measure" direction="vertical" gap={5}>
-          <Text as="p">
-            MexIHC es el principal foro académico y profesional en México para presentar y discutir
-            avances en interacción humano-computadora. Lo organizan AMexIHC y el capítulo mexicano de
-            ACM SIGCHI. Se celebra de forma bienal desde mediados de la década de 2000, alternando
-            con la Conferencia Latinoamericana de Interacción Humano-Computadora (CLIHC).
-          </Text>
-          <Text as="p">
-            El congreso facilita el intercambio entre investigadores, académicos, estudiantes y
-            profesionales de IHC y usabilidad, y promueve la aplicación de esos avances en industria,
-            educación, videojuegos, aplicaciones móviles y otros ámbitos. Recibe artículos revisados
-            por pares, estudios de caso, talleres, concursos de diseño estudiantil y presentaciones
-            magistrales.
-          </Text>
-          <Text as="p">
-            Sus primeras ediciones se celebraron en ciudades como Puebla, Colima, Mérida y Oaxaca.
-            En MexIHC 2021 y MexIHC 2022, además de las sesiones presenciales, se incorporaron
-            formatos virtuales y ponentes de universidades de otros países.
-          </Text>
-        </Stack>
-      </Section>
-    </>
+            <ul>
+              {group.items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </section>
+
+      <section className="banda ficha" aria-label="Cómo funciona">
+        <dl>
+          <dt>Quién lo organiza</dt>
+          <dd>AMexIHC y el capítulo mexicano de ACM SIGCHI.</dd>
+          <dt>Cada cuánto</dt>
+          <dd>
+            Es bienal y alterna con la Conferencia Latinoamericana de Interacción Humano-Computadora (CLIHC). Las
+            ediciones de 2021 y 2022 fueron en línea.
+          </dd>
+          <dt>A quién reúne</dt>
+          <dd>
+            A investigadores, académicos, estudiantes y profesionales de IHC y usabilidad, para llevar esos
+            avances a la industria, la educación, los videojuegos y las aplicaciones móviles.
+          </dd>
+        </dl>
+      </section>
+    </Frame>
   )
 }

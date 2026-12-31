@@ -34,14 +34,23 @@ coverage
 .env.*
 !.env.example
 
+# Vercel CLI
+.vercel
+
 # Agent tooling. These stay on the machine and are not part of the site.
 .agents/
 .claude/
 .cursor/
+.playwright-mcp/
+.mcp.json
 AGENTS.md
 GEMINI.md
+components.json
 skills-lock.json
 translations/
 transitions/
 plans/
 shifts.config.cjs
+
+# Local notes and screenshots
+docs/

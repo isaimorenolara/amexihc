@@ -1,0 +1,233 @@
+/* Fonts, variables, elements and the pieces every page shares. */
+
+/* «Veinte años a escala». Colours and type come from src/theme/escala.source.ts. */
+/* Only downloaded where San Francisco is missing. */
+@font-face {
+  font-family: Inter;
+  src: url('/fonts/inter.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Same width and line box as Inter, so text does not move when it arrives. */
+@font-face {
+  font-family: 'Inter fallback';
+  src: local('Arial');
+  size-adjust: 107.4%;
+  ascent-override: 90.2%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+}
+
+html {
+  background: var(--color-background-body);
+  /* No bounce past the edges: it showed this background next to the coloured header and footer. */
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* The stored theme applies before React hydrates the prerendered page. */
+html[data-theme='light'] [data-astryx-theme] {
+  color-scheme: light;
+}
+
+html[data-theme='dark'] [data-astryx-theme] {
+  color-scheme: dark;
+}
+
+[data-astryx-theme='escala'] {
+  --orilla: clamp(1rem, 4vw, 4rem);
+  --renglon: 3.25rem;
+  --cabezal: 2.9375rem;
+  --cabecera: 3.5rem;
+
+  body {
+    margin: 0;
+  }
+
+  .cabecera,
+  .banda,
+  .escala-seccion,
+  .pie {
+    padding-inline: max(var(--orilla), (100% - 90rem) / 2);
+  }
+
+  main {
+    display: block;
+    outline: none;
+  }
+
+  main ul,
+  .pie ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  a:hover {
+    text-decoration-thickness: 3px;
+  }
+
+  :is(a, button, select):focus-visible {
+    outline: 3px solid var(--color-text-primary);
+    outline-offset: 3px;
+  }
+
+  :is(section, article, header) > :is(p, h1, h2) {
+    margin: 0;
+  }
+
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+
+  h1 {
+    letter-spacing: -0.025em;
+  }
+
+  h2 {
+    letter-spacing: -0.02em;
+  }
+
+  p a {
+    text-decoration-line: underline;
+  }
+
+  .junto {
+    white-space: nowrap;
+  }
+
+  .solo-lector {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .saltar {
+    position: absolute;
+    z-index: 3;
+    top: 0.5rem;
+    left: 0.5rem;
+    padding: 0.75rem 1rem;
+    background: var(--color-text-primary);
+    color: var(--color-background-body);
+  }
+
+  .saltar:not(:focus) {
+    clip-path: inset(50%);
+  }
+
+  .icono {
+    display: block;
+    flex: none;
+  }
+
+  :is(.cabecera nav a, .mas, .articulos a, .sedes a, .respaldo a, .pie li a):active {
+    opacity: 0.6;
+  }
+
+  /* Shared pieces */
+  .mas {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: 0.25rem;
+    min-height: 2.75rem;
+    font-family: var(--font-family-heading);
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .mas svg {
+    flex: none;
+  }
+
+  .declaracion {
+    font-family: var(--font-family-heading);
+    font-size: clamp(1.5rem, 3.1vw, 2.75rem);
+    font-weight: 600;
+    line-height: 1.16;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+  }
+
+  :is(.portada, .consejo, .dirigen, .entrada--congreso, .presenta, .relevos, .archivo, .respaldo) {
+    background: var(--congreso);
+    color: var(--sobre-congreso);
+  }
+
+  :is(.portada, .consejo, .dirigen, .entrada--congreso, .presenta, .relevos, .archivo, .respaldo)
+    :is(a, button, input):focus-visible {
+    outline-color: var(--sobre-congreso);
+  }
+
+  .entrada {
+    display: grid;
+    gap: 1.25rem;
+    padding-block: 2rem 2.5rem;
+  }
+
+  .entrada > p {
+    max-width: 44rem;
+  }
+
+  .articulos li > a {
+    display: block;
+    margin-bottom: 0.75rem;
+    font-family: var(--font-family-heading);
+    font-size: clamp(1.375rem, 2.3vw, 2rem);
+    font-weight: 600;
+    line-height: 1.12;
+    text-decoration: none;
+  }
+
+  .articulos li > a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+  }
+
+  .perdida {
+    align-content: center;
+    min-height: 60vh;
+  }
+
+  @media (max-width: 22rem) {
+    .junto {
+      white-space: normal;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    --renglon: 4rem;
+    --cabezal: 3rem;
+    --cabecera: 3.75rem;
+
+    .entrada {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 1.25rem 2rem;
+    }
+
+    .entrada {
+      padding-block: 3rem 3.5rem;
+    }
+
+    .entrada > * {
+      grid-column: 1 / -1;
+    }
+
+    .entrada > p {
+      grid-column: span 8;
+    }
+  }
+}

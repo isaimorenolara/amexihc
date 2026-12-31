@@ -12,11 +12,38 @@ export type BoardPeriod = {
 }
 
 export const nav = [
-  { href: '/', label: 'Acerca de' },
+  { href: '/', label: 'Inicio' },
   { href: '/mesa-directiva', label: 'Consejo' },
   { href: '/nuestras-iniciativas', label: 'Iniciativas' },
   { href: '/mexihc', label: 'MexIHC' },
   { href: '/revista-aihc', label: 'Revista' },
+] as const
+
+/** Segundo nivel del menú del teléfono, dentro de Iniciativas. */
+export const initiativesNav = [
+  { href: '/nuestras-iniciativas', label: 'Nuestras iniciativas' },
+  { href: '/mexihc', label: 'Congreso MexIHC' },
+  { href: '/mexihc/sitio-del-congreso', label: 'Ediciones del congreso' },
+  { href: '/revista-aihc', label: 'Revista AIHC' },
+]
+
+export const footerPages = [
+  { href: '/mesa-directiva', label: 'Consejo directivo' },
+  { href: '/nuestras-iniciativas', label: 'Iniciativas' },
+  { href: '/mexihc', label: 'Congreso MexIHC' },
+  { href: '/mexihc/sitio-del-congreso', label: 'Ediciones del congreso' },
+  { href: '/revista-aihc', label: 'Revista AIHC' },
+]
+
+export const footerSites = [
+  { href: 'https://www.mexihc.org/2026/', label: 'MexIHC 2026', host: 'mexihc.org' },
+  { href: 'https://revistaaihc.mx/', label: 'Revista AIHC', host: 'revistaaihc.mx' },
+  { href: 'https://www.acm.org', label: 'ACM', host: 'acm.org' },
+]
+
+export const social = [
+  { href: 'https://www.facebook.com/AMexIHC', label: 'Facebook', icon: 'facebook' },
+  { href: 'https://x.com/mexihc', label: 'X', icon: 'x' },
 ] as const
 
 export const boards: BoardPeriod[] = [
@@ -94,32 +121,108 @@ export const boards: BoardPeriod[] = [
 
 export const currentBoard = boards[2]
 
-export const mexihc2026 = 'https://www.mexihc.org/2026/'
+export type Edition = {
+  year: string
+  name: string
+  place: string
+  dates: string
+  href: string
+  english?: string
+}
 
-export const mexihcEditions = [
+/** Sede y fechas, según el sitio de cada edición. */
+export const mexihcEditions: Edition[] = [
   {
     year: '2026',
-    title: 'MexIHC 2026',
-    note: 'Edición concluida',
+    name: 'XI edición',
+    place: 'Ensenada, Baja California',
+    dates: '27 al 30 de octubre',
     href: 'https://www.mexihc.org/2026/',
   },
-  { year: '2024', title: 'MexIHC 2024', href: 'https://www.mexihc.org/2024/' },
-  { year: '2022', title: 'MexIHC 2022', href: 'https://www.mexihc.org/2022/' },
-  { year: '2021', title: 'MexIHC 2021', href: 'https://www.mexihc.org/2021/' },
-  { year: '2018', title: 'MexIHC 2018', href: 'https://www.mexihc.org/2018/' },
-  { year: '2016', title: 'MexIHC 2016', href: 'https://www.mexihc.org/2016/' },
+  {
+    year: '2024',
+    name: 'X edición',
+    place: 'Saltillo, Coahuila',
+    dates: '6 al 8 de noviembre',
+    href: 'https://www.mexihc.org/2024/',
+  },
+  {
+    year: '2022',
+    name: 'IX edición',
+    place: 'En línea',
+    dates: '16 al 18 de noviembre',
+    href: 'https://www.mexihc.org/2022/',
+  },
+  {
+    year: '2021',
+    name: 'VIII edición',
+    place: 'En línea',
+    dates: '1 al 3 de diciembre',
+    href: 'https://www.mexihc.org/2021/',
+  },
+  {
+    year: '2018',
+    name: 'VII edición',
+    place: 'Mérida, Yucatán',
+    dates: '29 al 31 de octubre',
+    href: 'https://www.mexihc.org/2018/',
+  },
+  {
+    year: '2016',
+    name: 'VI edición',
+    place: 'Colima, Colima',
+    dates: '21 al 23 de septiembre',
+    href: 'https://www.mexihc.org/2016/',
+  },
   {
     year: '2014',
-    title: 'MexIHC 2014',
-    links: [
-      { label: 'En inglés', href: 'https://www.mexihc.org/2014/EN/' },
-      { label: 'En español', href: 'https://www.mexihc.org/2014/ES/' },
-    ],
+    name: 'V Congreso',
+    place: 'Ocotlán, Oaxaca',
+    dates: '3 al 5 de noviembre',
+    href: 'https://www.mexihc.org/2014/ES/',
+    english: 'https://www.mexihc.org/2014/EN/',
   },
-  { year: '2012', title: 'MexIHC 2012', href: 'https://www.mexihc.org/2012/' },
-  { year: '2010', title: 'MexIHC 2010', href: 'https://www.mexihc.org/2010/' },
-  { year: '2008', title: 'MexIHC 2008', href: 'https://www.mexihc.org/2008/' },
-  { year: '2006', title: 'MexIHC 2006', href: 'https://www.mexihc.org/2006/' },
+  {
+    year: '2012',
+    name: 'IV Congreso',
+    place: 'Ciudad de México',
+    dates: '3 al 5 de octubre',
+    href: 'https://www.mexihc.org/2012/',
+  },
+  {
+    year: '2010',
+    name: 'Tercer Taller',
+    place: 'San Luis Potosí',
+    dates: '8 al 10 de noviembre',
+    href: 'https://www.mexihc.org/2010/',
+  },
+  {
+    year: '2008',
+    name: 'Segundo Taller',
+    place: 'Mexicali, Baja California',
+    dates: '6 y 7 de octubre',
+    href: 'https://www.mexihc.org/2008/',
+  },
+  {
+    year: '2006',
+    name: 'Primer Taller',
+    place: 'Cholula, Puebla',
+    dates: '24 y 25 de octubre',
+    href: 'https://www.mexihc.org/2006/',
+  },
+]
+
+/** Números publicados. El archivo de la revista no muestra 2017 ni 2019: por verificar, no inventar. */
+export const journalIssues = [
+  { year: '2026', label: 'Vol. 11', href: 'https://revistaaihc.mx/index.php/aihc/issue/view/9' },
+  { year: '2025', label: 'Vol. 10', href: 'https://revistaaihc.mx/index.php/aihc/issue/view/8' },
+  { year: '2024', label: 'Vol. 9', href: 'https://revistaaihc.mx/index.php/aihc/issue/view/7' },
+  { year: '2023', label: 'Vol. 8', href: 'https://revistaaihc.mx/index.php/aihc/issue/view/6' },
+  { year: '2022', label: 'Vol. 7', href: 'https://revistaaihc.mx/index.php/aihc/issue/view/5' },
+  { year: '2021', label: 'Vol. 6', href: 'https://revistaaihc.mx/index.php/aihc/issue/view/4' },
+  { year: '2020', label: 'Vol. 5', href: 'https://revistaaihc.mx/index.php/aihc/issue/view/ihc2020' },
+  { year: '2018', label: 'Vol. 3', href: 'https://revistaaihc.mx/index.php/aihc/issue/view/mexihc2018' },
+  { year: '2016', label: 'Vol. 1', href: 'https://revistaaihc.mx/index.php/aihc/issue/view/mexihc2016' },
 ]
 
 export const journalIssue = {
@@ -144,16 +247,34 @@ export const journalIssue = {
 }
 
 export const journalPartners = [
-  { name: 'SECIHTI', href: 'https://www.secihti.mx/snpcyh/', src: '/partners/secihti.svg', width: 803, height: 97 },
+  {
+    name: 'SECIHTI',
+    href: 'https://www.secihti.mx/snpcyh/',
+    src: '/partners/secihti.svg',
+    width: 803,
+    height: 97,
+  },
   {
     name: 'OpenAIRE',
     href: 'https://explore.openaire.eu/search/dataprovider?datasourceId=issn__online::2fd7392d083c30fb7f60fe74882f7d9a',
     src: '/partners/openaire.svg',
-    width: 30184,
-    height: 10745,
+    width: 302,
+    height: 107,
   },
-  { name: 'Latindex', href: 'https://www.latindex.org/latindex/ficha/29819', src: '/partners/latindex.svg', width: 1200, height: 428 },
-  { name: 'Dialnet', href: 'https://dialnet.unirioja.es/servlet/revista?codigo=28837', src: '/partners/dialnet.svg', width: 999, height: 209 },
+  {
+    name: 'Latindex',
+    href: 'https://www.latindex.org/latindex/ficha/29819',
+    src: '/partners/latindex.svg',
+    width: 1200,
+    height: 428,
+  },
+  {
+    name: 'Dialnet',
+    href: 'https://dialnet.unirioja.es/servlet/revista?codigo=28837',
+    src: '/partners/dialnet.svg',
+    width: 999,
+    height: 209,
+  },
   {
     name: 'Dimensions',
     href: 'https://app.dimensions.ai/discover/publication?search_mode=content&or_facet_source_title=jour.1406900',
@@ -161,14 +282,32 @@ export const journalPartners = [
     width: 839,
     height: 129,
   },
-  { name: 'Crossref', href: 'https://search.crossref.org/search/works?q=2594-2352&from_ui=yes', src: '/partners/crossref.svg', width: 200, height: 68 },
+  {
+    name: 'Crossref',
+    href: 'https://search.crossref.org/search/works?q=2594-2352&from_ui=yes',
+    src: '/partners/crossref.svg',
+    width: 200,
+    height: 68,
+  },
   {
     name: 'LatinREV',
     href: 'https://latinrev.flacso.org.ar/revistas/avances-interaccion-humano-computadora',
-    src: '/partners/latinrev.png',
-    width: 2061,
-    height: 763,
+    src: '/partners/latinrev.webp',
+    width: 432,
+    height: 160,
   },
-  { name: 'Exaly', href: 'https://exaly.com/journal/127203/avances-en-interaccin-humano-computadora', src: '/partners/exaly.svg', width: 512, height: 128 },
-  { name: 'Scilit', href: 'https://www.scilit.com/sources/110072', src: '/partners/scilit.svg', width: 401, height: 142 },
+  {
+    name: 'Exaly',
+    href: 'https://exaly.com/journal/127203/avances-en-interaccin-humano-computadora',
+    src: '/partners/exaly.svg',
+    width: 512,
+    height: 128,
+  },
+  {
+    name: 'Scilit',
+    href: 'https://www.scilit.com/sources/110072',
+    src: '/partners/scilit.svg',
+    width: 401,
+    height: 142,
+  },
 ] as const
