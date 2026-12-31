@@ -1,0 +1,308 @@
+/* Header, phone menu and footer. */
+
+html.menu-abierto {
+  overflow: hidden;
+}
+
+[data-astryx-theme='escala'] {
+  /* Header */
+  .cabecera {
+    position: sticky;
+    z-index: 6;
+    top: 0;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    box-sizing: border-box;
+    height: var(--cabecera);
+    background: var(--color-background-body);
+    view-transition-name: cabecera;
+    font-family: var(--font-family-heading);
+    font-size: 1rem;
+  }
+
+  .marca-logo {
+    display: block;
+    width: 8.5rem;
+    height: 2.75rem;
+    color: var(--color-accent);
+  }
+
+  /* The mask sits on the inside so it does not hide the focus outline. */
+  .marca-logo::before {
+    content: '';
+    display: block;
+    height: 100%;
+    background: currentColor;
+    mask: url('/brand/logo.svg') left center / contain no-repeat;
+  }
+
+  /* On a phone the links live in the full-screen menu. */
+  .cabecera nav {
+    display: none;
+  }
+
+  .cabecera nav a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .cabecera-botones {
+    display: flex;
+    gap: 0.25rem;
+    margin-right: -0.625rem;
+  }
+
+  :is(.tema, .boton-menu) {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--color-text-secondary);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :is(.tema, .boton-menu):hover {
+      background: var(--color-background-muted);
+      color: var(--color-text-primary);
+    }
+  }
+
+  .boton-menu {
+    color: var(--color-text-primary);
+  }
+
+  /* Phone menu */
+  .menu {
+    position: fixed;
+    z-index: 5;
+    inset: 0;
+    box-sizing: border-box;
+    padding: calc(var(--cabecera) + 1rem) var(--orilla) 0;
+    background: var(--color-background-body);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--page-fade-dur) var(--page-fade-ease),
+      visibility 0s var(--page-fade-dur);
+  }
+
+  .menu[data-open='true'] {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .menu .t-page-slide {
+    height: 100%;
+  }
+
+  .menu ul {
+    margin: 0;
+    padding: 0 0 2rem;
+    overflow: auto;
+    overscroll-behavior: contain;
+    list-style: none;
+  }
+
+  .menu :is(a, button) {
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 3.5rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-family: var(--font-family-heading);
+    font-size: 1.875rem;
+    font-weight: 600;
+    letter-spacing: -0.022em;
+    line-height: 1.15;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .menu :is(a, button):focus-visible {
+    outline-offset: -3px;
+  }
+
+  .menu :is(a, button):active {
+    opacity: 0.6;
+  }
+
+  .menu a[aria-current] {
+    color: var(--color-accent);
+  }
+
+  .menu .menu-volver {
+    justify-content: flex-start;
+    gap: 0.25rem;
+    min-height: 2.75rem;
+    margin-left: -0.375rem;
+    color: var(--color-text-secondary);
+    font-size: 1.0625rem;
+    letter-spacing: 0;
+  }
+
+  /* Footer: neutral, so it never merges with the band above. */
+  .pie {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: 3rem calc(3rem + env(safe-area-inset-bottom));
+    background: var(--color-background-muted);
+  }
+
+  .pie-firma {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+  }
+
+  .pie .redes {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0.5rem 0 0 -0.6875rem;
+  }
+
+  .pie .redes a {
+    justify-content: center;
+    width: 2.75rem;
+    border-radius: 50%;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .pie .redes a:hover {
+      background: var(--color-text-primary);
+      color: var(--color-background-body);
+    }
+  }
+
+  .pie h2 {
+    margin-bottom: 0.25rem;
+    font-size: 1.25rem;
+  }
+
+  .pie li {
+    display: flex;
+  }
+
+  .pie li a {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    text-decoration: none;
+  }
+
+  .pie-host {
+    color: var(--color-text-secondary);
+  }
+
+  .pie li a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+  }
+
+  @media (scripting: none) {
+    .boton-menu {
+      display: none;
+    }
+
+    /* Without scripts the links go back to the page, under the logo. */
+    .cabecera {
+      position: static;
+      height: auto;
+    }
+
+    .cabecera nav {
+      display: flex;
+      flex-wrap: wrap;
+      grid-row: 2;
+      grid-column: 1 / -1;
+      gap: 0 1.25rem;
+    }
+
+    .cabecera nav a {
+      min-height: 2.75rem;
+    }
+
+    .tema {
+      display: none;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .cabecera {
+      grid-template-columns: 1fr auto auto;
+      gap: 1.5rem;
+    }
+
+    .cabecera nav {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .cabecera nav a {
+      min-height: var(--cabecera);
+    }
+
+    .cabecera nav a[aria-current] {
+      color: var(--color-accent);
+      font-weight: 600;
+    }
+
+    /* Its own name lets it slide from one link to the next when the page changes. */
+    .cabecera nav a[aria-current]::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0;
+      height: 3px;
+      background: var(--color-accent);
+      view-transition-name: seccion-actual;
+    }
+
+    .cabecera nav a:hover {
+      color: var(--color-accent);
+    }
+
+    :is(.boton-menu, .menu) {
+      display: none;
+    }
+
+    .pie {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.5rem 3rem;
+      padding-block: 4rem;
+    }
+
+    .pie-firma {
+      grid-column: 1 / -1;
+      max-width: 44rem;
+    }
+  }
+
+  @media (min-width: 72rem) {
+    .pie {
+      grid-template-columns: 5fr 4fr 4fr;
+    }
+
+    .pie-firma {
+      grid-column: auto;
+    }
+  }
+}

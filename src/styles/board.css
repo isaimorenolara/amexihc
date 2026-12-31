@@ -1,0 +1,171 @@
+/* BoardPage. */
+
+[data-astryx-theme='escala'] {
+  /* Board */
+  .consejo ul {
+    display: grid;
+    gap: 2rem;
+    margin-top: 1.5rem;
+  }
+
+  .consejo li {
+    display: grid;
+    align-content: start;
+    gap: 0.25rem;
+  }
+
+  .consejo strong {
+    font-family: var(--font-family-heading);
+    font-size: 1.5rem;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  .consejo li:first-child strong {
+    font-size: clamp(2.25rem, 5vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .anteriores {
+    display: grid;
+    gap: 2.5rem 3rem;
+    padding-block: 3rem;
+  }
+
+  .anteriores article {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+  }
+
+  .anteriores h3 {
+    font-size: clamp(1.75rem, 3vw, 2.75rem);
+    line-height: 1;
+  }
+
+  .anteriores dl {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    margin: 0.75rem 0 0;
+  }
+
+  .anteriores :is(dt, dd) {
+    margin: 0;
+    padding-block: 0.5rem;
+    line-height: 1.35;
+  }
+
+  .anteriores :is(dt, dd span) {
+    color: var(--color-text-secondary);
+  }
+
+  .anteriores :is(dd strong, dd span) {
+    display: block;
+  }
+
+  .relevos {
+    padding-block: 3rem;
+  }
+
+  .relevos > ul {
+    margin-top: 1.5rem;
+  }
+
+  .relevos > ul > li {
+    padding-block: 0.75rem;
+  }
+
+  .relevos strong {
+    font-family: var(--font-family-heading);
+    font-size: 1.375rem;
+  }
+
+  .relevos ol {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr 1fr;
+    gap: 3px;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .relevos ol li {
+    display: flex;
+    flex-direction: column;
+    min-height: 3.5rem;
+    padding: 0.5rem 0.625rem;
+    background: var(--revista);
+    color: var(--sobre-revista);
+    font-family: var(--font-family-heading);
+    font-size: 0.9375rem;
+    line-height: 1.2;
+  }
+
+  .relevos ol li > :first-child {
+    font-size: 1.0625rem;
+    font-weight: 700;
+  }
+
+  .relevos ol li[data-vacio='true'] {
+    background: color-mix(in srgb, var(--sobre-congreso) 12%, transparent);
+  }
+
+  @media (min-width: 48rem) {
+    .relevos {
+      padding-block: 4rem;
+    }
+
+    .consejo ul {
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+
+    .consejo li:first-child {
+      grid-column: 1 / -1;
+    }
+
+    .anteriores {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto auto auto auto;
+      row-gap: 0.75rem;
+      padding-block: 4rem;
+    }
+
+    .anteriores h2 {
+      grid-column: 1 / -1;
+      margin-bottom: 1.5rem;
+    }
+
+    .anteriores article {
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+    }
+
+    .relevos > ul > li {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .relevos ol {
+      margin: 0;
+    }
+  }
+
+  @media (min-width: 72rem) {
+    .consejo ul {
+      grid-template-columns: 6fr 3fr 3fr;
+      row-gap: 2.5rem;
+    }
+
+    .consejo li:first-child {
+      grid-row: span 2;
+      grid-column: auto;
+    }
+  }
+}

@@ -1,0 +1,36 @@
+/* Page changes: the values of transitions.dev «Page side-by-side», on the whole view. The next page
+   comes from the right when it sits further along the menu, from the left when it sits before. */
+@keyframes vista-entra {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--page-slide-distance) * var(--sentido)));
+    filter: blur(var(--page-blur));
+  }
+}
+
+html {
+  --sentido: 1;
+}
+
+html[data-cambio='atras'] {
+  --sentido: -1;
+}
+
+html:is([data-cambio='adelante'], [data-cambio='atras']) {
+  --page-slide-distance: 24px;
+
+  &::view-transition-old(root) {
+    /* It stays put under the next one: fading both would let the background flash through. */
+    animation: none;
+  }
+
+  &::view-transition-new(root) {
+    animation: vista-entra 350ms var(--page-slide-ease) both;
+  }
+}
+
+::view-transition-group(seccion-actual) {
+  z-index: 1;
+  animation-duration: 350ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}

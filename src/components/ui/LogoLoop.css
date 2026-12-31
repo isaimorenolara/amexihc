@@ -1,0 +1,113 @@
+/* Adapted from React Bits, LogoLoop-TS-CSS. See LogoLoop.tsx. */
+.logo-loop {
+  --logo: 5rem;
+  grid-column: 1 / -1;
+  overflow: hidden;
+  overflow: clip;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+
+.logo-loop:active {
+  cursor: grabbing;
+}
+
+.logo-loop__track {
+  position: relative;
+  display: flex;
+  width: max-content;
+}
+
+.logo-loop ul {
+  display: flex;
+  flex: none;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.logo-loop li {
+  flex: none;
+}
+
+.logo-loop a {
+  display: flex;
+  align-items: center;
+  height: 7rem;
+  padding-inline: 1.75rem;
+}
+
+.logo-loop a:focus-visible {
+  outline-offset: -4px;
+}
+
+.logo-loop img {
+  width: auto;
+  max-width: none;
+  height: calc(var(--logo) * var(--alto));
+}
+
+@media (min-width: 48rem) {
+  .logo-loop {
+    --logo: 6.75rem;
+  }
+
+  .logo-loop a {
+    height: 9rem;
+    padding-inline: 2.5rem;
+  }
+}
+
+/* On black every logo goes to white and greys. Crossref and Exaly are light already, so they are not inverted. */
+html[data-theme='dark'] .logo-loop img {
+  filter: var(--en-negro, grayscale(1) invert(1) contrast(1.3) brightness(1.1));
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme='light']) .logo-loop img {
+    filter: var(--en-negro, grayscale(1) invert(1) contrast(1.3) brightness(1.1));
+  }
+}
+
+.logo-loop img[src*='crossref'] {
+  --en-negro: grayscale(1) brightness(2.2);
+}
+
+.logo-loop img[src*='exaly'] {
+  --en-negro: grayscale(1) brightness(1.25);
+}
+
+/* Standing still, every logo shows at once. */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .indizada .logo-loop {
+    --logo: clamp(3.75rem, 9vw, 6.25rem);
+    grid-column: 2 / -2;
+    cursor: auto;
+    user-select: auto;
+  }
+
+  .logo-loop__track {
+    width: auto;
+    transform: none !important;
+  }
+
+  .logo-loop ul {
+    flex: 1;
+    flex-wrap: wrap;
+  }
+
+  .logo-loop ul[aria-hidden] {
+    display: none;
+  }
+
+  .logo-loop ul {
+    column-gap: clamp(1.5rem, 5vw, 4rem);
+  }
+
+  .logo-loop a {
+    height: 5.5rem;
+    padding-inline: 0;
+  }
+}

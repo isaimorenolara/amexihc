@@ -8,6 +8,12 @@ export function toHref(path: string) {
   return `${prefix}${path}`
 }
 
+/** 'page' on the page itself, 'true' on the section that contains it. */
+export function ariaCurrent(path: string, href: string) {
+  if (path === href) return 'page'
+  return path.startsWith(`${href}/`) ? 'true' : undefined
+}
+
 export function fromLocation(pathname: string) {
   let path = pathname
   if (prefix && (path === prefix || path.startsWith(`${prefix}/`))) {
